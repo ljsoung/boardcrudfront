@@ -19,7 +19,7 @@ function Write() {
         }
 
         try{
-            await axios.post(`${import.meta.env.VITE_API_URL}/board/create`,
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/board/create`,
                 {
                     title,
                     content
@@ -31,11 +31,13 @@ function Write() {
                 },
             );
 
+            const boardId = response.data;
+
             alert("등록 완료!");
             setTitle('');
             setContent('');
 
-            navigate('/');
+            navigate(`/read/${boardId}`)
         } catch(err){
             console.error(err);
               alert("등록 실패! 콘솔 확인");

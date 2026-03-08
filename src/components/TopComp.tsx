@@ -1,6 +1,10 @@
 import { AppBar, Box, Button, IconButton, Toolbar, Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 function TopComp (){
+  
+  const navigate = useNavigate();
+
     return(
       <Box>
         <AppBar position="static" sx={{ backgroundColor: "#61f669" }}>
@@ -20,11 +24,13 @@ function TopComp (){
             display: 'flex',
             fontFamily: "'Gamja Flower', sans-serif",
             fontSize: 30,
-            color: 'black' }}>
+            color: 'black',
+            cursor: "pointer", }}
+            onClick={() => navigate('/')}>
               대나무 숲
             </Typography>
                 <Button 
-                sx={{ 
+                sx={{
                   color: "black",
                   fontFamily: "'Gamja Flower', sans-serif",
                   fontSize: 18
